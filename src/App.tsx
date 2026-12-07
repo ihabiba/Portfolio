@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
 import About from './components/About';
+import Stats from './components/Stats';
 import Skills from './components/Skills';
 import Internships from './components/Internships';
 import Projects from './components/Projects';
@@ -34,6 +35,7 @@ function App() {
       <main id="main-content">
         <Hero />
         <About />
+        <Stats />
         <Internships />
         <Projects />
         <Skills />

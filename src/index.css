@@ -9,8 +9,23 @@ html {
 
 /* Base Styles */
 body {
-  /* FIXED: using 'canvas' instead of 'background' */
   @apply bg-canvas-light text-gray-800 transition-colors duration-300;
+  position: relative;
+}
+
+/* Fine noise texture overlay — adds subtle grain to gradients */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.dark body::before {
+  opacity: 0.06;
 }
 
 .dark body {
@@ -497,6 +512,180 @@ body {
 
 .skill-chip:hover {
   transform: translateY(-1px);
+}
+
+/* -----------------------------------------------------------------
+   HORIZONTAL SCROLLER (Projects)
+   ----------------------------------------------------------------- */
+
+.h-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-padding-left: 1rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 3%,
+    black 97%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 3%,
+    black 97%,
+    transparent 100%
+  );
+}
+
+.h-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* -----------------------------------------------------------------
+   CURSOR-FOLLOW GLOW on project cards
+   ----------------------------------------------------------------- */
+
+.project-card--glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-card--glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 50%),
+    rgba(102, 2, 60, 0.14),
+    transparent 45%
+  );
+  z-index: 1;
+}
+
+.dark .project-card--glow::after {
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 50%),
+    rgba(163, 103, 138, 0.18),
+    transparent 45%
+  );
+}
+
+.project-card--glow:hover::after {
+  opacity: 1;
+}
+
+/* keep card content above the glow overlay */
+.project-card--glow > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* -----------------------------------------------------------------
+   SECTION DIVIDERS — subtle gradient line at top of key sections
+   ----------------------------------------------------------------- */
+
+.section-divided {
+  position: relative;
+}
+
+.section-divided::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(102, 2, 60, 0.25),
+    rgba(163, 103, 138, 0.35),
+    rgba(102, 2, 60, 0.25),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.dark .section-divided::before {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(163, 103, 138, 0.3),
+    rgba(230, 180, 210, 0.45),
+    rgba(163, 103, 138, 0.3),
+    transparent
+  );
+}
+
+/* -----------------------------------------------------------------
+   STAT COUNTERS
+   ----------------------------------------------------------------- */
+
+.stat-card {
+  @apply relative flex flex-col items-start gap-2 rounded-2xl p-5 md:p-6;
+  @apply bg-white dark:bg-canvas-darkAlt;
+  @apply border border-gray-200 dark:border-gray-700;
+  @apply shadow-sm hover:shadow-md hover:-translate-y-0.5;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(102, 2, 60, 0.05), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover {
+  border-color: rgba(102, 2, 60, 0.35);
+}
+
+.dark .stat-card:hover {
+  border-color: rgba(163, 103, 138, 0.4);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-icon {
+  @apply w-10 h-10 rounded-xl flex items-center justify-center;
+  background: linear-gradient(135deg, #66023C, #A3678A);
+  @apply text-white shadow-md shadow-primary/20;
+}
+
+.stat-value {
+  @apply text-3xl md:text-4xl font-black tracking-tight text-gray-900 dark:text-white;
+  background: linear-gradient(90deg, #66023C, #A3678A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.05;
+}
+
+.dark .stat-value {
+  background: linear-gradient(90deg, #A3678A, #e8b4cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-suffix {
+  @apply ml-0.5;
+}
+
+.stat-label {
+  @apply text-xs md:text-sm font-medium text-gray-500 dark:text-gray-400 leading-snug;
 }
 
 /* -----------------------------------------------------------------

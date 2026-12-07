@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 import {
   Github,
   ExternalLink,
@@ -13,6 +13,8 @@ import {
   ShoppingBag,
   BarChart,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   LucideIcon,
 } from 'lucide-react';
 import { projects, Project } from '../data';
@@ -39,16 +41,21 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'all', label: 'All Projects' },
 ];
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   const Icon = (project.icon && iconMap[project.icon]) || Briefcase;
   const isPro = project.type === 'professional';
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--y', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <article
-      className="project-card p-6 flex flex-col h-full"
-      style={{ animationDelay: `${index * 80}ms` }}
+      onMouseMove={handleMouseMove}
+      className="project-card project-card--glow p-6 flex flex-col h-full"
     >
-      {/* Icon + Category */}
       <div className="flex items-start justify-between gap-3 mb-4">
         <div
           className={`w-12 h-12 rounded-xl flex items-center justify-center flex-none ${
@@ -66,44 +73,35 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         )}
       </div>
 
-      {/* Optional thumbnail */}
       {project.thumbnail && (
         <div className="rounded-lg overflow-hidden mb-4 border border-gray-100 dark:border-gray-700">
           <img src={project.thumbnail} alt="" className="w-full h-40 object-cover" loading="lazy" />
         </div>
       )}
 
-      {/* Title */}
       <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1 leading-snug">
         {project.title}
       </h3>
 
-      {/* Company attribution */}
       {project.company && (
         <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
           <span className="text-primary dark:text-secondary">●</span> {project.company}
         </p>
       )}
 
-      {/* Description */}
       <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed">
         {project.description}
       </p>
 
-      {/* Highlights */}
       <ul className="space-y-2 mb-4 flex-grow">
         {project.highlights.map((h, i) => (
-          <li
-            key={i}
-            className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed"
-          >
+          <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
             <span className="text-primary dark:text-secondary mt-1.5 flex-none">▸</span>
             {h}
           </li>
         ))}
       </ul>
 
-      {/* Tech badges */}
       <div className="flex flex-wrap gap-1.5 mb-4">
         {project.techStack.map((tech, i) => (
           <span key={i} className="skill-chip text-xs py-1 px-2.5">
@@ -112,60 +110,117 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         ))}
       </div>
 
-      {/* Links */}
       <div className="flex flex-wrap gap-2 mt-auto pt-3 border-t border-gray-100 dark:border-gray-700">
         {project.appUrl && (
-          <a
-            href={project.appUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm"
-          >
+          <a href={project.appUrl} target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <ExternalLink size={14} /> View Application
           </a>
         )}
         {project.performanceReviewUrl && (
-          <a
-            href={project.performanceReviewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm"
-          >
+          <a href={project.performanceReviewUrl} target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <FileText size={14} /> View Performance Review
           </a>
         )}
         {project.repoUrl && (
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-primary hover:text-white transition-all duration-200 border border-gray-200 dark:border-gray-700"
-          >
+          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-primary hover:text-white transition-all duration-200 border border-gray-200 dark:border-gray-700">
             <Github size={14} /> Repo
           </a>
         )}
         {project.demoUrl && (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm"
-          >
+          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <ExternalLink size={14} /> {project.demoUrl2 ? 'Demo 1' : 'Demo'}
           </a>
         )}
         {project.demoUrl2 && (
-          <a
-            href={project.demoUrl2}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm"
-          >
+          <a href={project.demoUrl2} target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <ExternalLink size={14} /> Demo 2
           </a>
         )}
       </div>
     </article>
+  );
+}
+
+function HorizontalRow({ items, label }: { items: Project[]; label: string }) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(true);
+
+  const update = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 8);
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  useEffect(() => {
+    update();
+    const el = scrollerRef.current;
+    if (!el) return;
+    const onScroll = () => update();
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      el.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', update);
+    };
+  }, [items.length]);
+
+  const scrollBy = (dir: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector('[data-card]') as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 24 : 400;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="relative" aria-label={label}>
+      {/* Arrows */}
+      <button
+        onClick={() => scrollBy(-1)}
+        disabled={!canLeft}
+        className={`absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 z-20 w-11 h-11 hidden md:flex items-center justify-center rounded-full bg-white dark:bg-canvas-darkAlt border border-gray-200 dark:border-gray-700 shadow-lg text-primary dark:text-secondary transition-all duration-200 ${
+          canLeft ? 'opacity-100 hover:bg-tint dark:hover:bg-gray-700' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-label={`Scroll ${label} left`}
+      >
+        <ChevronLeft size={20} />
+      </button>
+      <button
+        onClick={() => scrollBy(1)}
+        disabled={!canRight}
+        className={`absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 z-20 w-11 h-11 hidden md:flex items-center justify-center rounded-full bg-white dark:bg-canvas-darkAlt border border-gray-200 dark:border-gray-700 shadow-lg text-primary dark:text-secondary transition-all duration-200 ${
+          canRight ? 'opacity-100 hover:bg-tint dark:hover:bg-gray-700' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-label={`Scroll ${label} right`}
+      >
+        <ChevronRight size={20} />
+      </button>
+
+      {/* Scroller */}
+      <div
+        ref={scrollerRef}
+        className="h-scroller flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+      >
+        {items.map((p) => (
+          <div
+            key={p.title}
+            data-card
+            className="snap-start flex-none w-[85vw] sm:w-[60vw] lg:w-[46%] xl:w-[42%] max-w-[560px]"
+          >
+            <ProjectCard project={p} />
+          </div>
+        ))}
+        {/* trailing spacer so last card can snap fully left */}
+        <div aria-hidden="true" className="flex-none w-1" />
+      </div>
+    </div>
   );
 }
 
@@ -182,7 +237,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-20 bg-canvas-alt dark:bg-canvas-dark"
+      className="section-divided py-20 bg-canvas-alt dark:bg-canvas-dark"
       aria-labelledby="projects-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -192,17 +247,14 @@ export default function Projects() {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <h2
-            id="projects-heading"
-            className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2"
-          >
+          <h2 id="projects-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
             Featured <span className="text-primary dark:text-secondary">Projects</span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-8">
             Real enterprise applications, industrial AI deployments and research-driven work
           </p>
 
-          {/* Category Tabs */}
+          {/* Tabs */}
           <div className="flex flex-wrap justify-center gap-2 mb-12" role="tablist" aria-label="Project categories">
             {filters.map(f => (
               <button
@@ -221,9 +273,8 @@ export default function Projects() {
             ))}
           </div>
 
-          {/* Professional Projects */}
           {showPro && (
-            <div className="mb-16 project-group" key={`pro-${filter}`}>
+            <div className="mb-14 project-group" key={`pro-${filter}`}>
               <div className="flex items-baseline justify-between mb-6 border-l-4 border-primary dark:border-secondary pl-4">
                 <div>
                   <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">
@@ -233,22 +284,14 @@ export default function Projects() {
                     End-to-end AI systems delivered in industrial and enterprise settings
                   </p>
                 </div>
+                <span className="hidden sm:block text-xs text-gray-400 dark:text-gray-500">
+                  Swipe / scroll →
+                </span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {professional.map((p, i) => (
-                  <div
-                    key={p.title}
-                    className="project-reveal"
-                    style={{ animationDelay: `${i * 90}ms` }}
-                  >
-                    <ProjectCard project={p} index={i} />
-                  </div>
-                ))}
-              </div>
+              <HorizontalRow items={professional} label="Professional projects" />
             </div>
           )}
 
-          {/* Academic Projects */}
           {showAcad && (
             <div className="project-group" key={`acad-${filter}`}>
               <div className="flex items-baseline justify-between mb-6 border-l-4 border-secondary dark:border-primary pl-4">
@@ -260,29 +303,16 @@ export default function Projects() {
                     Research, coursework and self-directed engineering projects
                   </p>
                 </div>
+                <span className="hidden sm:block text-xs text-gray-400 dark:text-gray-500">
+                  Swipe / scroll →
+                </span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {academic.map((p, i) => (
-                  <div
-                    key={p.title}
-                    className="project-reveal"
-                    style={{ animationDelay: `${i * 70}ms` }}
-                  >
-                    <ProjectCard project={p} index={i} />
-                  </div>
-                ))}
-              </div>
+              <HorizontalRow items={academic} label="Academic projects" />
             </div>
           )}
 
-          {/* GitHub CTA */}
           <div className="flex justify-center mt-12">
-            <a
-              href="https://github.com/ihabiba"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary text-sm px-6 py-2.5"
-            >
+            <a href="https://github.com/ihabiba" target="_blank" rel="noopener noreferrer" className="btn-secondary text-sm px-6 py-2.5">
               <Github size={16} />
               More projects on GitHub
             </a>
