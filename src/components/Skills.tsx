@@ -9,6 +9,7 @@ const categoryIcons: Record<string, React.ReactNode> = {
   'Backend & API Development':    <Server size={22} />,
   'Frontend Development':         <Layout size={22} />,
   'Databases & Cloud':            <Cloud size={22} />,
+  'Tools & Platforms':            <Wrench size={22} />,
   'Tools & DevOps':               <Wrench size={22} />,
   'IoT & Embedded Systems':       <Cpu size={22} />,
 };

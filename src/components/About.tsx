@@ -21,7 +21,7 @@ export default function About() {
             About <span className="text-primary dark:text-secondary">Me</span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
-            Get to know my background and interests
+            Applied AI Engineer building real-world intelligent systems
           </p>
 
           <div className="space-y-6 text-gray-600 dark:text-gray-300 leading-relaxed">

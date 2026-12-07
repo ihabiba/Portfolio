@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, ArrowDown } from 'lucide-react';
 import { heroData } from '../data';
 
 export default function Hero() {
@@ -16,6 +16,11 @@ export default function Hero() {
     }, 2800);
     return () => clearInterval(interval);
   }, []);
+
+  const scrollToProjects = () => {
+    const el = document.getElementById('projects');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section
@@ -64,7 +69,7 @@ export default function Hero() {
               <span className="gradient-name">{heroData.name}</span>
             </h1>
 
-            {/* Typewriter role */}
+            {/* Rotating role */}
             <h2
               className={`text-xl sm:text-2xl font-semibold mb-5 transition-opacity duration-300 ${
                 roleVisible ? 'opacity-100' : 'opacity-0'
@@ -87,6 +92,14 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-3">
+              <button
+                onClick={scrollToProjects}
+                className="btn-primary"
+                aria-label="Scroll to projects section"
+              >
+                <ArrowDown size={18} />
+                Explore Projects
+              </button>
               <a
                 href={heroData.github}
                 target="_blank"
@@ -121,7 +134,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator — anchored to bottom of section */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce hidden md:block">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce hidden md:block motion-reduce:hidden">
         <div className="w-6 h-10 border-2 border-primary dark:border-secondary rounded-full flex justify-center opacity-60">
           <div className="w-1 h-3 bg-primary dark:bg-secondary rounded-full mt-2" />
         </div>

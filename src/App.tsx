@@ -34,11 +34,11 @@ function App() {
       <main id="main-content">
         <Hero />
         <About />
-        <Skills />
         <Internships />
         <Projects />
-        <Experience />
+        <Skills />
         <Education />
+        <Experience />
         <Certificates />
         <Languages />
         <Contact />

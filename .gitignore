@@ -3,6 +3,9 @@ dist
 dist-ssr
 *.local
 
+# CV is not for public distribution
+public/Habiba_Hassan_CV.pdf
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
