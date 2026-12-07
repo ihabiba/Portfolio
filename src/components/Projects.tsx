@@ -51,93 +51,102 @@ function ProjectCard({ project }: { project: Project }) {
     e.currentTarget.style.setProperty('--y', `${e.clientY - rect.top}px`);
   };
 
+  const visibleHighlights = project.highlights.slice(0, 3);
+  const visibleTech = project.techStack.slice(0, 6);
+  const extraTech = project.techStack.length - visibleTech.length;
+
   return (
     <article
       onMouseMove={handleMouseMove}
-      className="project-card project-card--glow p-6 flex flex-col h-full"
+      className="project-card project-card--glow p-5 flex flex-col h-full"
     >
-      <div className="flex items-start justify-between gap-3 mb-4">
+      <div className="flex items-start justify-between gap-3 mb-3">
         <div
-          className={`w-12 h-12 rounded-xl flex items-center justify-center flex-none ${
+          className={`w-11 h-11 rounded-xl flex items-center justify-center flex-none ${
             isPro
               ? 'bg-gradient-to-br from-primary to-secondary text-white shadow-md shadow-primary/20'
               : 'bg-tint dark:bg-gray-800 text-primary dark:text-secondary'
           }`}
         >
-          <Icon size={22} />
+          <Icon size={20} />
         </div>
         {project.category && (
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-primary/80 dark:text-secondary/90 bg-tint dark:bg-gray-800 px-2.5 py-1 rounded-full text-right leading-tight">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/80 dark:text-secondary/90 bg-tint dark:bg-gray-800 px-2 py-0.5 rounded-full text-right leading-tight max-w-[55%]">
             {project.category}
           </span>
         )}
       </div>
 
       {project.thumbnail && (
-        <div className="rounded-lg overflow-hidden mb-4 border border-gray-100 dark:border-gray-700">
-          <img src={project.thumbnail} alt="" className="w-full h-40 object-cover" loading="lazy" />
+        <div className="rounded-lg overflow-hidden mb-3 border border-gray-100 dark:border-gray-700">
+          <img src={project.thumbnail} alt="" className="w-full h-32 object-cover" loading="lazy" />
         </div>
       )}
 
-      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1 leading-snug">
+      <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-snug line-clamp-2">
         {project.title}
       </h3>
 
       {project.company && (
-        <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">
+        <p className="text-[11px] font-medium text-gray-500 dark:text-gray-400 mt-0.5 mb-2">
           <span className="text-primary dark:text-secondary">●</span> {project.company}
         </p>
       )}
 
-      <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed">
+      <p className="text-gray-600 dark:text-gray-300 mb-3 text-[13px] leading-relaxed line-clamp-3">
         {project.description}
       </p>
 
-      <ul className="space-y-2 mb-4 flex-grow">
-        {project.highlights.map((h, i) => (
-          <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-            <span className="text-primary dark:text-secondary mt-1.5 flex-none">▸</span>
-            {h}
+      <ul className="space-y-1 mb-3 flex-grow">
+        {visibleHighlights.map((h, i) => (
+          <li key={i} className="flex items-start gap-2 text-[12.5px] text-gray-600 dark:text-gray-300 leading-snug line-clamp-2">
+            <span className="text-primary dark:text-secondary mt-1 flex-none">▸</span>
+            <span className="line-clamp-2">{h}</span>
           </li>
         ))}
       </ul>
 
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {project.techStack.map((tech, i) => (
-          <span key={i} className="skill-chip text-xs py-1 px-2.5">
+      <div className="flex flex-wrap gap-1 mb-3">
+        {visibleTech.map((tech, i) => (
+          <span key={i} className="skill-chip text-[10.5px] py-0.5 px-2 leading-tight">
             {tech}
           </span>
         ))}
+        {extraTech > 0 && (
+          <span className="text-[10.5px] py-0.5 px-2 leading-tight rounded-full font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800">
+            +{extraTech}
+          </span>
+        )}
       </div>
 
-      <div className="flex flex-wrap gap-2 mt-auto pt-3 border-t border-gray-100 dark:border-gray-700">
+      <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-gray-100 dark:border-gray-700">
         {project.appUrl && (
           <a href={project.appUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-primary rounded-md hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <ExternalLink size={14} /> View Application
           </a>
         )}
         {project.performanceReviewUrl && (
           <a href={project.performanceReviewUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-primary rounded-md hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <FileText size={14} /> View Performance Review
           </a>
         )}
         {project.repoUrl && (
           <a href={project.repoUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-primary hover:text-white transition-all duration-200 border border-gray-200 dark:border-gray-700">
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-800 rounded-md hover:bg-primary hover:text-white transition-all duration-200 border border-gray-200 dark:border-gray-700">
             <Github size={14} /> Repo
           </a>
         )}
         {project.demoUrl && (
           <a href={project.demoUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-primary rounded-md hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <ExternalLink size={14} /> {project.demoUrl2 ? 'Demo 1' : 'Demo'}
           </a>
         )}
         {project.demoUrl2 && (
           <a href={project.demoUrl2} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-primary rounded-lg hover:bg-primary-hover transition-all duration-200 shadow-sm">
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-primary rounded-md hover:bg-primary-hover transition-all duration-200 shadow-sm">
             <ExternalLink size={14} /> Demo 2
           </a>
         )}
@@ -212,7 +221,7 @@ function HorizontalRow({ items, label }: { items: Project[]; label: string }) {
           <div
             key={p.title}
             data-card
-            className="snap-start flex-none w-[85vw] sm:w-[60vw] lg:w-[46%] xl:w-[42%] max-w-[560px]"
+            className="snap-start flex-none w-[85vw] sm:w-[55vw] lg:w-[44%] xl:w-[40%] max-w-[480px] h-[460px]"
           >
             <ProjectCard project={p} />
           </div>
