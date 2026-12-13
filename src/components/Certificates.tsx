@@ -108,7 +108,7 @@ export default function Certificates() {
 
                     <div className="flex flex-wrap gap-1.5 mb-4 flex-grow">
                       {cert.skills.map((skill, i) => (
-                        <span key={i} className="px-2 py-0.5 text-[11px] leading-tight font-medium rounded-md bg-tint/60 dark:bg-gray-800 text-primary dark:text-gray-300">
+                        <span key={i} className="inline-flex items-center px-2 py-[2px] text-[10.5px] leading-none font-medium rounded bg-tint/60 dark:bg-gray-800 text-primary dark:text-gray-300">
                           {skill}
                         </span>
                       ))}

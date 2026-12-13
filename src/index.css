@@ -315,19 +315,19 @@ body::before {
   transform: scale(1.04);
 }
 
-/* Orbit layer — dots that circle the blob frame */
+/* Orbit layer — dots that circle well clear of the morphing blob */
 .photo-frame__orbit {
   position: absolute;
-  inset: -10px;
+  inset: -22px;
   border-radius: 9999px;
-  animation: frame-orbit 12s linear infinite;
-  z-index: 3;
+  animation: frame-orbit 14s linear infinite;
+  z-index: 4;
   pointer-events: none;
 }
 
 .photo-frame__orbit--alt {
-  inset: -22px;
-  animation-duration: 18s;
+  inset: -38px;
+  animation-duration: 22s;
   animation-direction: reverse;
 }
 
@@ -474,6 +474,71 @@ body::before {
   background-image:
     linear-gradient(rgba(163, 103, 138, 0.2) 1px, transparent 1px),
     linear-gradient(90deg, rgba(163, 103, 138, 0.2) 1px, transparent 1px);
+}
+
+/* -----------------------------------------------------------------
+   AURORA — diagonal light beams sweeping the hero
+   ----------------------------------------------------------------- */
+
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.dark .hero-aurora {
+  opacity: 0.7;
+}
+
+.hero-aurora__beam {
+  position: absolute;
+  width: 170%;
+  height: 160px;
+  left: -35%;
+  border-radius: 9999px;
+  filter: blur(60px);
+  mix-blend-mode: screen;
+}
+
+.hero-aurora__beam--a {
+  top: 18%;
+  background: linear-gradient(90deg, transparent, rgba(163, 103, 138, 0.55), transparent);
+  transform: rotate(-12deg);
+  animation: aurora-sweep-a 16s ease-in-out infinite alternate;
+}
+
+.hero-aurora__beam--b {
+  top: 55%;
+  background: linear-gradient(90deg, transparent, rgba(102, 2, 60, 0.55), transparent);
+  transform: rotate(10deg);
+  animation: aurora-sweep-b 22s ease-in-out infinite alternate;
+}
+
+.dark .hero-aurora__beam--a {
+  background: linear-gradient(90deg, transparent, rgba(232, 180, 204, 0.3), transparent);
+}
+
+.dark .hero-aurora__beam--b {
+  background: linear-gradient(90deg, transparent, rgba(163, 103, 138, 0.35), transparent);
+}
+
+@keyframes aurora-sweep-a {
+  0%   { transform: rotate(-12deg) translateX(-10%); }
+  100% { transform: rotate(-10deg) translateX(10%); }
+}
+
+@keyframes aurora-sweep-b {
+  0%   { transform: rotate(10deg) translateX(8%); }
+  100% { transform: rotate(12deg) translateX(-10%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora__beam {
+    animation: none !important;
+  }
 }
 
 /* Ambient orbs */
@@ -950,7 +1015,7 @@ body::before {
    ----------------------------------------------------------------- */
 
 .stat-card {
-  @apply relative flex flex-col items-start gap-3 rounded-xl p-5 md:p-6;
+  @apply relative flex flex-col items-center text-center gap-3 rounded-xl p-5 md:p-6;
   @apply bg-white dark:bg-canvas-darkAlt;
   @apply border border-gray-200 dark:border-gray-700;
   @apply hover:-translate-y-0.5;
@@ -958,15 +1023,16 @@ body::before {
   overflow: hidden;
 }
 
-/* Thin accent bar at the top-left — magazine stat look */
+/* Thin accent bar at the top center — magazine stat look */
 .stat-card::before {
   content: '';
   position: absolute;
-  top: 1rem;
-  left: 0;
-  width: 3px;
-  height: 20px;
-  border-radius: 0 2px 2px 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
   background: #66023C;
 }
 

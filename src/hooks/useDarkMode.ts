@@ -2,15 +2,16 @@ import { useState, useEffect } from 'react';
 
 export function useDarkMode() {
   const [darkMode, setDarkMode] = useState(() => {
-    // Check for saved preference or system preference
+    // Respect the user's explicit choice if they've toggled before.
+    // Otherwise, default to dark — it's the designed-for mode of this site.
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('darkMode');
       if (saved !== null) {
         return JSON.parse(saved);
       }
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return true;
     }
-    return false;
+    return true;
   });
 
   useEffect(() => {

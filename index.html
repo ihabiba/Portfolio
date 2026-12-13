@@ -23,7 +23,20 @@
     <meta name="twitter:description" content="Applied AI Engineer building enterprise AI, generative AI, RAG, industrial computer vision and edge AI systems." />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#6D28D9" />
+    <meta name="theme-color" content="#14101A" />
+
+    <!-- Pre-hydration dark mode — avoids flash on load -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('darkMode');
+          var isDark = saved === null ? true : JSON.parse(saved);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

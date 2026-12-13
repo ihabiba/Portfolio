@@ -55,16 +55,16 @@ export default function Education() {
                   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
                     <div>
                       <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white leading-tight">
-                        {education.institution}
-                      </h3>
-                      <p className="text-lg md:text-xl text-primary dark:text-secondary font-medium mt-1">
                         {education.degree}
-                      </p>
+                      </h3>
                       {education.specialisation && (
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                          Specialisation in <span className="font-semibold text-gray-800 dark:text-gray-200">{education.specialisation}</span>
+                        <p className="text-base md:text-lg text-primary dark:text-secondary font-semibold mt-1">
+                          Specialisation in {education.specialisation}
                         </p>
                       )}
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                        {education.institution}
+                      </p>
                     </div>
 
                     <div className="hidden md:flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700/50 px-4 py-1.5 rounded-full border border-gray-200 dark:border-gray-600 shrink-0">

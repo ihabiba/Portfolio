@@ -478,7 +478,7 @@ export const experiences: Experience[] = [
 // ============================================
 export const education: Education = {
   institution: 'Albukhary International University (AIU)',
-  degree: 'Bachelor of Computer Science (Hons.)',
+  degree: 'Bachelor in Computer Science (Honours)',
   specialisation: 'Data Science',
   period: 'November 2023 – November 2026',
   cgpa: '3.85 / 4.00',

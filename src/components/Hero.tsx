@@ -30,6 +30,10 @@ export default function Hero() {
     >
       {/* Ambient effects */}
       <div className="hero-grid-overlay" aria-hidden="true" />
+      <div className="hero-aurora" aria-hidden="true">
+        <div className="hero-aurora__beam hero-aurora__beam--a" />
+        <div className="hero-aurora__beam hero-aurora__beam--b" />
+      </div>
       <div className="hero-orb hero-orb--violet" aria-hidden="true" />
       <div className="hero-orb hero-orb--rose" aria-hidden="true" />
 

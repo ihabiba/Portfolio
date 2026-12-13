@@ -63,8 +63,8 @@ export default function Stats() {
       aria-label="Key metrics"
       className="section-divided py-14 bg-canvas-alt dark:bg-canvas-darkMid"
     >
-      <div ref={ref} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <div ref={ref} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 place-items-stretch">
           {stats.map((s, i) => {
             const Icon = s.icon;
             return (
