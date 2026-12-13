@@ -1,4 +1,4 @@
-import { GraduationCap, Calendar, Award, BookOpen, Trophy, Star } from 'lucide-react';
+import { GraduationCap, Calendar, BookOpen, Star } from 'lucide-react';
 import { education } from '../data';
 import { useInView } from '../hooks/useInView';
 
@@ -73,21 +73,20 @@ export default function Education() {
                     </div>
                   </div>
 
-                  {/* Highlight grid: CGPA + Classification */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="relative overflow-hidden rounded-xl p-4 bg-gradient-to-br from-primary to-primary-hover text-white shadow-md">
-                      <div className="flex items-center gap-2 text-xs uppercase tracking-widest opacity-80 mb-1">
-                        <Award size={14} /> Final CGPA
-                      </div>
-                      <div className="text-3xl font-black tracking-tight">{education.cgpa}</div>
+                  {/* Editorial stat — CGPA as the hero number, classification as a small caption */}
+                  <div className="flex items-baseline gap-3 pt-2">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-5xl md:text-6xl font-black text-primary dark:text-secondary leading-none tracking-tight">
+                        {education.cgpa.split(' / ')[0]}
+                      </span>
+                      <span className="text-sm md:text-base text-gray-400 dark:text-gray-500 font-medium">
+                        / {education.cgpa.split(' / ')[1]}
+                      </span>
                     </div>
                     {education.classification && (
-                      <div className="relative overflow-hidden rounded-xl p-4 bg-gradient-to-br from-secondary to-primary text-white shadow-md">
-                        <div className="flex items-center gap-2 text-xs uppercase tracking-widest opacity-80 mb-1">
-                          <Trophy size={14} /> Classification
-                        </div>
-                        <div className="text-2xl font-black tracking-tight">{education.classification}</div>
-                      </div>
+                      <span className="text-[11px] md:text-xs uppercase tracking-[0.18em] font-bold text-primary dark:text-secondary pl-3 border-l border-gray-200 dark:border-gray-700">
+                        {education.classification}
+                      </span>
                     )}
                   </div>
 

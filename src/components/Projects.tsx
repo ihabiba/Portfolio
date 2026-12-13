@@ -43,7 +43,6 @@ const filters: { id: Filter; label: string }[] = [
 
 function ProjectCard({ project }: { project: Project }) {
   const Icon = (project.icon && iconMap[project.icon]) || Briefcase;
-  const isPro = project.type === 'professional';
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -61,17 +60,11 @@ function ProjectCard({ project }: { project: Project }) {
       className="project-card project-card--glow p-5 flex flex-col h-full"
     >
       <div className="flex items-start justify-between gap-3 mb-3">
-        <div
-          className={`w-11 h-11 rounded-xl flex items-center justify-center flex-none ${
-            isPro
-              ? 'bg-gradient-to-br from-primary to-secondary text-white shadow-md shadow-primary/20'
-              : 'bg-tint dark:bg-gray-800 text-primary dark:text-secondary'
-          }`}
-        >
+        <div className="w-11 h-11 rounded-lg flex items-center justify-center flex-none bg-primary/[0.06] dark:bg-secondary/10 text-primary dark:text-secondary border border-primary/10 dark:border-secondary/20">
           <Icon size={20} />
         </div>
         {project.category && (
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/80 dark:text-secondary/90 bg-tint dark:bg-gray-800 px-2 py-0.5 rounded-full text-right leading-tight max-w-[55%]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400 text-right leading-tight max-w-[60%] pt-1">
             {project.category}
           </span>
         )}
@@ -259,8 +252,8 @@ export default function Projects() {
           <h2 id="projects-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
             Featured <span className="text-primary dark:text-secondary">Projects</span>
           </h2>
-          <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-8">
-            Real enterprise applications, industrial AI deployments and research-driven work
+          <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 text-center mb-8 max-w-2xl mx-auto">
+            A few of the systems I've built — in production for companies, and in the field for research.
           </p>
 
           {/* Tabs */}

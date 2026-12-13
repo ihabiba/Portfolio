@@ -20,8 +20,8 @@ export default function About() {
           <h2 id="about-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-4">
             About <span className="text-primary dark:text-secondary">Me</span>
           </h2>
-          <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
-            Applied AI Engineer building real-world intelligent systems
+          <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+            A quick introduction before the projects speak for themselves.
           </p>
 
           <div className="space-y-6 text-gray-600 dark:text-gray-300 leading-relaxed">

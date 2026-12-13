@@ -21,8 +21,8 @@ export default function Internships() {
           <h2 id="internships-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
             Professional <span className="text-primary dark:text-secondary">Experience</span>
           </h2>
-          <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
-            Hands-on engineering experience across industrial and enterprise AI applications
+          <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+            Where I've been shipping work — industrial AI on one side, enterprise AI on the other.
           </p>
 
           <div className="relative">
