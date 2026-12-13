@@ -48,7 +48,7 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/85 dark:bg-gray-900/85 backdrop-blur-md border-b border-gray-200/60 dark:border-gray-700/60 shadow-sm'
+          ? 'navbar-glass'
           : 'bg-transparent'
       }`}
       role="navigation"

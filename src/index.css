@@ -7,6 +7,34 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Navbar glass — frosted with gradient edge in dark mode */
+.navbar-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid rgba(102, 2, 60, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 4px 20px -8px rgba(102, 2, 60, 0.1);
+}
+
+.dark .navbar-glass {
+  background: rgba(20, 16, 26, 0.65);
+  border-bottom: 1px solid rgba(163, 103, 138, 0.18);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 4px 24px -8px rgba(0, 0, 0, 0.6);
+}
+
+.dark .navbar-glass::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(163, 103, 138, 0.5), transparent);
+  pointer-events: none;
+}
+
 /* Base Styles */
 body {
   @apply bg-canvas-light text-gray-800 transition-colors duration-300;
@@ -119,7 +147,7 @@ body::before {
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #111827;
+  background: #14101A;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -349,8 +377,8 @@ body::before {
 }
 
 .dark .hero-gradient {
-  /* A subtle spotlight effect for dark mode */
-  background: radial-gradient(circle at 50% 0%, #3D0124 0%, #111827 80%);
+  /* Warm spotlight — plum top fading to warm charcoal */
+  background: radial-gradient(circle at 50% 0%, #3D0124 0%, #14101A 80%);
 }
 
 /* Skill chip - CLEAN & MINIMAL */
@@ -370,8 +398,9 @@ body::before {
 }
 
 .dark .project-card {
-  /* FIXED: using 'canvas' instead of 'background' */
   @apply bg-canvas-darkAlt border-gray-700 shadow-none;
+  background-image: linear-gradient(180deg, rgba(163, 103, 138, 0.04), transparent 40%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 /* Primary Button - SOLID & CONFIDENT */
@@ -544,7 +573,10 @@ body::before {
 }
 
 .dark .project-card:hover {
-  border-color: rgba(163, 103, 138, 0.35) !important;
+  border-color: rgba(163, 103, 138, 0.45) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px -10px rgba(102, 2, 60, 0.5);
 }
 
 /* -----------------------------------------------------------------
@@ -880,8 +912,31 @@ body::before {
 
 .dark .section-divided::after {
   background:
-    radial-gradient(circle at 12% 22%, rgba(163, 103, 138, 0.1), transparent 38%),
-    radial-gradient(circle at 88% 78%, rgba(102, 2, 60, 0.12), transparent 42%);
+    /* top-down spotlight vignette */
+    radial-gradient(ellipse at 50% -10%, rgba(102, 2, 60, 0.18), transparent 55%),
+    /* ambient blobs */
+    radial-gradient(circle at 12% 22%, rgba(163, 103, 138, 0.14), transparent 40%),
+    radial-gradient(circle at 88% 78%, rgba(102, 2, 60, 0.18), transparent 45%);
+}
+
+/* -----------------------------------------------------------------
+   STAR CONSTELLATION — tiny glowing dots, dark mode only
+   ----------------------------------------------------------------- */
+
+.dark .section-divided {
+  background-image:
+    radial-gradient(1px 1px at 18% 35%, rgba(232, 180, 204, 0.5), transparent 50%),
+    radial-gradient(1px 1px at 72% 18%, rgba(255, 255, 255, 0.35), transparent 50%),
+    radial-gradient(1.5px 1.5px at 88% 55%, rgba(232, 180, 204, 0.4), transparent 50%),
+    radial-gradient(1px 1px at 34% 82%, rgba(255, 255, 255, 0.3), transparent 50%),
+    radial-gradient(1.5px 1.5px at 56% 48%, rgba(232, 180, 204, 0.45), transparent 50%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.section-divided > * {
+  position: relative;
+  z-index: 2;
 }
 
 /* Keep content above the drifting ambient layer */

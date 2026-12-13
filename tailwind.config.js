@@ -25,8 +25,9 @@ export default {
         canvas: {
           light: '#FFFFFF',
           alt: '#FBF6F9',
-          dark: '#111827',
-          darkAlt: '#1f2937'
+          dark: '#14101A',
+          darkMid: '#1A1420',
+          darkAlt: '#211828',
         },
         gray: {
           50: '#F9FAFB',

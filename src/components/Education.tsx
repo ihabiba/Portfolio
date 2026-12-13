@@ -8,7 +8,7 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="section-divided py-20 bg-canvas-alt dark:bg-canvas-dark"
+      className="section-divided py-20 bg-canvas-alt dark:bg-canvas-darkMid"
       aria-labelledby="education-heading"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

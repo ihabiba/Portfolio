@@ -19,7 +19,7 @@ function App() {
   const { darkMode, toggleDarkMode } = useDarkMode();
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+    <div className="min-h-screen bg-white dark:bg-canvas-dark transition-colors duration-300">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
