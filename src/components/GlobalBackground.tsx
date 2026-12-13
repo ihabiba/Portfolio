@@ -1,12 +1,34 @@
+import { useEffect, useState } from 'react';
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+  return reduced;
+}
+
 export default function GlobalBackground() {
+  const reduced = usePrefersReducedMotion();
+
+  const animateRibbon = (values: string, dur: string) =>
+    reduced ? null : (
+      <animate attributeName="d" dur={dur} repeatCount="indefinite" values={values} />
+    );
+
   return (
     <div className="global-bg" aria-hidden="true">
-      {/* Layer 1 — soft drifting blobs */}
+      {/* Layer 1 — soft drifting blobs (CSS animated; reduced-motion handled by @media) */}
       <div className="global-bg__shape global-bg__shape--a" />
       <div className="global-bg__shape global-bg__shape--b" />
       <div className="global-bg__shape global-bg__shape--c" />
 
-      {/* Layer 2 — silk ribbons (flowing SVG paths) */}
+      {/* Layer 2 — silk ribbons */}
       <svg
         className="global-bg__ribbons"
         viewBox="0 0 1600 900"
@@ -27,37 +49,40 @@ export default function GlobalBackground() {
           </linearGradient>
         </defs>
 
-        <path className="global-bg__ribbon global-bg__ribbon--a" stroke="url(#ribbon-a)" fill="none">
-          <animate
-            attributeName="d"
-            dur="22s"
-            repeatCount="indefinite"
-            values="M-100,320 C300,180 600,480 900,300 S1400,200 1800,380;
-                    M-100,380 C320,540 640,220 940,420 S1420,560 1800,320;
-                    M-100,320 C300,180 600,480 900,300 S1400,200 1800,380"
-          />
+        <path
+          className="global-bg__ribbon global-bg__ribbon--a"
+          stroke="url(#ribbon-a)"
+          fill="none"
+          d="M-100,320 C300,180 600,480 900,300 S1400,200 1800,380"
+        >
+          {animateRibbon(
+            'M-100,320 C300,180 600,480 900,300 S1400,200 1800,380;M-100,380 C320,540 640,220 940,420 S1420,560 1800,320;M-100,320 C300,180 600,480 900,300 S1400,200 1800,380',
+            '22s'
+          )}
         </path>
 
-        <path className="global-bg__ribbon global-bg__ribbon--b" stroke="url(#ribbon-b)" fill="none">
-          <animate
-            attributeName="d"
-            dur="28s"
-            repeatCount="indefinite"
-            values="M-100,620 C280,480 620,780 920,560 S1420,520 1800,680;
-                    M-100,560 C300,760 620,440 940,700 S1440,780 1800,540;
-                    M-100,620 C280,480 620,780 920,560 S1420,520 1800,680"
-          />
+        <path
+          className="global-bg__ribbon global-bg__ribbon--b"
+          stroke="url(#ribbon-b)"
+          fill="none"
+          d="M-100,620 C280,480 620,780 920,560 S1420,520 1800,680"
+        >
+          {animateRibbon(
+            'M-100,620 C280,480 620,780 920,560 S1420,520 1800,680;M-100,560 C300,760 620,440 940,700 S1440,780 1800,540;M-100,620 C280,480 620,780 920,560 S1420,520 1800,680',
+            '28s'
+          )}
         </path>
 
-        <path className="global-bg__ribbon global-bg__ribbon--c" stroke="url(#ribbon-a)" fill="none">
-          <animate
-            attributeName="d"
-            dur="34s"
-            repeatCount="indefinite"
-            values="M-100,180 C360,360 680,60 980,240 S1480,420 1800,120;
-                    M-100,240 C400,80 700,420 1000,180 S1480,20 1800,260;
-                    M-100,180 C360,360 680,60 980,240 S1480,420 1800,120"
-          />
+        <path
+          className="global-bg__ribbon global-bg__ribbon--c"
+          stroke="url(#ribbon-a)"
+          fill="none"
+          d="M-100,180 C360,360 680,60 980,240 S1480,420 1800,120"
+        >
+          {animateRibbon(
+            'M-100,180 C360,360 680,60 980,240 S1480,420 1800,120;M-100,240 C400,80 700,420 1000,180 S1480,20 1800,260;M-100,180 C360,360 680,60 980,240 S1480,420 1800,120',
+            '34s'
+          )}
         </path>
       </svg>
     </div>

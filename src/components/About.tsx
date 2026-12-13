@@ -7,7 +7,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-20"
+      className="py-16"
       aria-labelledby="about-heading"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
