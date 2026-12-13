@@ -28,13 +28,11 @@ export default function Hero() {
       className="relative min-h-screen flex items-center justify-center hero-gradient pt-16 overflow-hidden"
       aria-label="Introduction"
     >
-      {/* Ambient effects */}
-      <div className="hero-grid-overlay" aria-hidden="true" />
+      {/* Ambient effects — one strong aurora + a single soft orb */}
       <div className="hero-aurora" aria-hidden="true">
         <div className="hero-aurora__beam hero-aurora__beam--a" />
         <div className="hero-aurora__beam hero-aurora__beam--b" />
       </div>
-      <div className="hero-orb hero-orb--violet" aria-hidden="true" />
       <div className="hero-orb hero-orb--rose" aria-hidden="true" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 pb-28">

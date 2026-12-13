@@ -242,7 +242,6 @@ export default function Projects() {
       className="section-divided py-20 bg-canvas-alt dark:bg-canvas-darkMid"
       aria-labelledby="projects-heading"
     >
-      <div className="micro-floats" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={ref}

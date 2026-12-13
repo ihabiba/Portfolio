@@ -23,18 +23,17 @@
     <meta name="twitter:description" content="Applied AI Engineer building enterprise AI, generative AI, RAG, industrial computer vision and edge AI systems." />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#14101A" />
+    <meta name="theme-color" content="#FFFFFF" />
 
-    <!-- Pre-hydration dark mode — avoids flash on load -->
+    <!-- Pre-hydration mode — avoid a mode flash when a user has a saved preference -->
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('darkMode');
-          var isDark = saved === null ? true : JSON.parse(saved);
-          if (isDark) document.documentElement.classList.add('dark');
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
+          if (saved !== null && JSON.parse(saved) === true) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
       })();
     </script>
 

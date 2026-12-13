@@ -3,15 +3,14 @@ import { useState, useEffect } from 'react';
 export function useDarkMode() {
   const [darkMode, setDarkMode] = useState(() => {
     // Respect the user's explicit choice if they've toggled before.
-    // Otherwise, default to dark — it's the designed-for mode of this site.
+    // Otherwise default to light — users can switch to dark via the toggle.
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('darkMode');
       if (saved !== null) {
         return JSON.parse(saved);
       }
-      return true;
     }
-    return true;
+    return false;
   });
 
   useEffect(() => {
