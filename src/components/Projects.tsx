@@ -221,7 +221,7 @@ function HorizontalRow({ items, label }: { items: Project[]; label: string }) {
           <div
             key={p.title}
             data-card
-            className="snap-start flex-none w-[85vw] sm:w-[55vw] lg:w-[44%] xl:w-[40%] max-w-[480px] h-[460px]"
+            className="snap-start flex-none w-[80vw] sm:w-[55vw] lg:w-[44%] xl:w-[40%] max-w-[460px] min-h-[440px] sm:h-[460px]"
           >
             <ProjectCard project={p} />
           </div>
@@ -293,8 +293,11 @@ export default function Projects() {
                     End-to-end AI systems delivered in industrial and enterprise settings
                   </p>
                 </div>
-                <span className="hidden sm:block text-xs text-gray-400 dark:text-gray-500">
-                  Swipe / scroll →
+                <span className="text-xs text-gray-400 dark:text-gray-500 md:hidden">
+                  Swipe →
+                </span>
+                <span className="hidden md:block text-xs text-gray-400 dark:text-gray-500">
+                  Scroll →
                 </span>
               </div>
               <HorizontalRow items={professional} label="Professional projects" />
@@ -312,8 +315,11 @@ export default function Projects() {
                     Research, coursework and self-directed engineering projects
                   </p>
                 </div>
-                <span className="hidden sm:block text-xs text-gray-400 dark:text-gray-500">
-                  Swipe / scroll →
+                <span className="text-xs text-gray-400 dark:text-gray-500 md:hidden">
+                  Swipe →
+                </span>
+                <span className="hidden md:block text-xs text-gray-400 dark:text-gray-500">
+                  Scroll →
                 </span>
               </div>
               <HorizontalRow items={academic} label="Academic projects" />

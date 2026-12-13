@@ -38,16 +38,23 @@ export default function Hero() {
 
           {/* Profile Image */}
           <div className="flex-shrink-0">
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-r from-primary via-secondary to-primary rounded-full blur-2xl opacity-40 group-hover:opacity-60 animate-pulse transition-opacity duration-500" />
-              <div className="absolute -inset-2 bg-gradient-to-br from-primary via-purple-400 to-secondary rounded-full opacity-30 animate-spin-slow" />
-              <div className="absolute -inset-1 bg-gradient-to-tr from-primary/80 to-secondary/80 rounded-full" />
-              <div className="absolute -inset-0.5 bg-white dark:bg-gray-900 rounded-full" />
-              <img
-                src={heroData.profileImage}
-                alt={heroData.name}
-                className="relative w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-full object-cover shadow-2xl transform group-hover:scale-105 transition-transform duration-300"
-              />
+            <div className="photo-frame w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72">
+              <div className="photo-frame__halo" aria-hidden="true" />
+              <div className="photo-frame__orbit" aria-hidden="true">
+                <span className="photo-frame__dot" />
+              </div>
+              <div className="photo-frame__orbit photo-frame__orbit--alt" aria-hidden="true">
+                <span className="photo-frame__dot photo-frame__dot--small" />
+              </div>
+              <div className="photo-frame__ring">
+                <div className="photo-frame__inner">
+                  <img
+                    src={heroData.profileImage}
+                    alt={heroData.name}
+                    className="photo-frame__img"
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
