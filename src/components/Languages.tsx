@@ -7,7 +7,7 @@ export default function Languages() {
   return (
     <section
       id="languages"
-      className="py-20 bg-white dark:bg-canvas-dark"
+      className="section-divided py-20 bg-white dark:bg-canvas-dark"
       aria-labelledby="languages-heading"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

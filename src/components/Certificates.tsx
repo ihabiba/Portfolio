@@ -44,7 +44,7 @@ export default function Certificates() {
   return (
     <section
       id="certificates"
-      className="py-20 bg-canvas-alt dark:bg-canvas-dark"
+      className="section-divided py-20 bg-canvas-alt dark:bg-canvas-dark"
       aria-labelledby="certificates-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

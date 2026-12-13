@@ -24,9 +24,9 @@ export default {
         // RENAMED 'background' -> 'canvas' to fix the crash
         canvas: {
           light: '#FFFFFF',
-          alt: '#FAFAFA',    
-          dark: '#111827',   
-          darkAlt: '#1f2937' 
+          alt: '#FBF6F9',
+          dark: '#111827',
+          darkAlt: '#1f2937'
         },
         gray: {
           50: '#F9FAFB',

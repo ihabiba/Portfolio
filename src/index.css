@@ -28,6 +28,82 @@ body::before {
   opacity: 0.04;
 }
 
+/* -----------------------------------------------------------------
+   AMBIENT BACKGROUND — slow drifting gradient blobs behind everything
+   ----------------------------------------------------------------- */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-bg__blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+}
+
+.ambient-bg__blob--a {
+  width: 520px;
+  height: 520px;
+  top: 10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(102, 2, 60, 0.35), transparent 65%);
+  animation-delay: 0s;
+}
+
+.ambient-bg__blob--b {
+  width: 440px;
+  height: 440px;
+  bottom: 15%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(163, 103, 138, 0.3), transparent 65%);
+  animation-delay: -10s;
+  animation-duration: 34s;
+}
+
+.ambient-bg__blob--c {
+  width: 360px;
+  height: 360px;
+  top: 55%;
+  left: 40%;
+  background: radial-gradient(circle, rgba(242, 233, 238, 0.6), transparent 65%);
+  animation-delay: -18s;
+  animation-duration: 40s;
+  opacity: 0.4;
+}
+
+.dark .ambient-bg__blob--a {
+  background: radial-gradient(circle, rgba(163, 103, 138, 0.22), transparent 65%);
+}
+
+.dark .ambient-bg__blob--b {
+  background: radial-gradient(circle, rgba(102, 2, 60, 0.3), transparent 65%);
+}
+
+.dark .ambient-bg__blob--c {
+  background: radial-gradient(circle, rgba(61, 1, 36, 0.4), transparent 65%);
+  opacity: 0.5;
+}
+
+@keyframes ambient-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(60px, -40px) scale(1.08); }
+  66%  { transform: translate(-30px, 50px) scale(0.95); }
+  100% { transform: translate(40px, 30px) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg__blob {
+    animation: none !important;
+  }
+}
+
 .dark body {
   /* FIXED: using 'canvas' instead of 'background' */
   @apply bg-canvas-dark text-gray-100;
@@ -209,6 +285,57 @@ body::before {
 
 .photo-frame:hover .photo-frame__img {
   transform: scale(1.04);
+}
+
+/* Orbit layer — dots that circle the blob frame */
+.photo-frame__orbit {
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  animation: frame-orbit 12s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.photo-frame__orbit--alt {
+  inset: -22px;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+.photo-frame__dot {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #A3678A;
+  box-shadow:
+    0 0 0 3px rgba(163, 103, 138, 0.22),
+    0 0 18px rgba(163, 103, 138, 0.65);
+  transform: translateX(-50%);
+}
+
+.photo-frame__dot--small {
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  background: #66023C;
+  box-shadow:
+    0 0 0 2px rgba(102, 2, 60, 0.2),
+    0 0 14px rgba(102, 2, 60, 0.55);
+}
+
+.dark .photo-frame__dot--small {
+  background: #e8b4cc;
+  box-shadow:
+    0 0 0 2px rgba(232, 180, 204, 0.25),
+    0 0 14px rgba(232, 180, 204, 0.55);
+}
+
+@keyframes frame-orbit {
+  to { transform: rotate(360deg); }
 }
 
 /* -----------------------------------------------------------------
@@ -425,7 +552,7 @@ body::before {
    ----------------------------------------------------------------- */
 
 .gradient-name {
-  background: linear-gradient(90deg, #66023C 0%, #A3678A 30%, #ffffff 50%, #A3678A 70%, #66023C 100%);
+  background: linear-gradient(90deg, #66023C 0%, #A3678A 35%, #d4a8c4 50%, #A3678A 65%, #66023C 100%);
   background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -713,11 +840,13 @@ body::before {
    SECTION DIVIDERS — subtle gradient line at top of key sections
    ----------------------------------------------------------------- */
 
-/* Section dividers kept subtle — border at the top, no gradient tricks */
+/* Section dividers + subtle drifting ambient inside each section */
 .section-divided {
   position: relative;
+  overflow: hidden;
 }
 
+/* Small accent bar at top center */
 .section-divided::before {
   content: '';
   position: absolute;
@@ -729,10 +858,36 @@ body::before {
   border-radius: 999px;
   background: linear-gradient(to right, transparent, rgba(102, 2, 60, 0.5), transparent);
   pointer-events: none;
+  z-index: 2;
 }
 
 .dark .section-divided::before {
   background: linear-gradient(to right, transparent, rgba(163, 103, 138, 0.55), transparent);
+}
+
+/* Drifting ambient gradient blobs inside the section */
+.section-divided::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(102, 2, 60, 0.05), transparent 38%),
+    radial-gradient(circle at 88% 78%, rgba(163, 103, 138, 0.06), transparent 42%);
+  animation: ambient-drift 30s ease-in-out infinite alternate;
+}
+
+.dark .section-divided::after {
+  background:
+    radial-gradient(circle at 12% 22%, rgba(163, 103, 138, 0.1), transparent 38%),
+    radial-gradient(circle at 88% 78%, rgba(102, 2, 60, 0.12), transparent 42%);
+}
+
+/* Keep content above the drifting ambient layer */
+.section-divided > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* -----------------------------------------------------------------
@@ -823,7 +978,12 @@ body::before {
   .animate-spin-slow,
   .animate-pulse,
   .photo-frame__ring,
-  .photo-frame__halo {
+  .photo-frame__halo,
+  .photo-frame__orbit {
     animation: none !important;
+  }
+
+  .photo-frame__orbit {
+    display: none !important;
   }
 }
