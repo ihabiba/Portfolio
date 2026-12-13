@@ -1,0 +1,65 @@
+export default function GlobalBackground() {
+  return (
+    <div className="global-bg" aria-hidden="true">
+      {/* Layer 1 — soft drifting blobs */}
+      <div className="global-bg__shape global-bg__shape--a" />
+      <div className="global-bg__shape global-bg__shape--b" />
+      <div className="global-bg__shape global-bg__shape--c" />
+
+      {/* Layer 2 — silk ribbons (flowing SVG paths) */}
+      <svg
+        className="global-bg__ribbons"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="ribbon-a" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#66023C" stopOpacity="0" />
+            <stop offset="45%" stopColor="#A3678A" stopOpacity="0.6" />
+            <stop offset="55%" stopColor="#d4a8c4" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#66023C" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="ribbon-b" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#A3678A" stopOpacity="0" />
+            <stop offset="50%" stopColor="#66023C" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#A3678A" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        <path className="global-bg__ribbon global-bg__ribbon--a" stroke="url(#ribbon-a)" fill="none">
+          <animate
+            attributeName="d"
+            dur="22s"
+            repeatCount="indefinite"
+            values="M-100,320 C300,180 600,480 900,300 S1400,200 1800,380;
+                    M-100,380 C320,540 640,220 940,420 S1420,560 1800,320;
+                    M-100,320 C300,180 600,480 900,300 S1400,200 1800,380"
+          />
+        </path>
+
+        <path className="global-bg__ribbon global-bg__ribbon--b" stroke="url(#ribbon-b)" fill="none">
+          <animate
+            attributeName="d"
+            dur="28s"
+            repeatCount="indefinite"
+            values="M-100,620 C280,480 620,780 920,560 S1420,520 1800,680;
+                    M-100,560 C300,760 620,440 940,700 S1440,780 1800,540;
+                    M-100,620 C280,480 620,780 920,560 S1420,520 1800,680"
+          />
+        </path>
+
+        <path className="global-bg__ribbon global-bg__ribbon--c" stroke="url(#ribbon-a)" fill="none">
+          <animate
+            attributeName="d"
+            dur="34s"
+            repeatCount="indefinite"
+            values="M-100,180 C360,360 680,60 980,240 S1480,420 1800,120;
+                    M-100,240 C400,80 700,420 1000,180 S1480,20 1800,260;
+                    M-100,180 C360,360 680,60 980,240 S1480,420 1800,120"
+          />
+        </path>
+      </svg>
+    </div>
+  );
+}

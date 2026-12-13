@@ -8,7 +8,7 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="section-divided py-20 bg-canvas-alt dark:bg-canvas-darkMid"
+      className="py-20"
       aria-labelledby="education-heading"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,7 +19,7 @@ export default function Education() {
           }`}
         >
           <h2 id="education-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            <span className="heading-pulse"><span className="text-primary dark:text-secondary">Education</span></span>
+<span className="text-primary dark:text-secondary">Education</span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
             Academic foundation complementing applied engineering practice
@@ -29,9 +29,7 @@ export default function Education() {
             {/* Glow */}
             <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
 
-            <div className="relative bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 md:p-10
-                          shadow-xl border border-white/20 dark:border-gray-700
-                          hover:-translate-y-1 transition-all duration-300">
+            <div className="relative glass-card rounded-2xl p-8 md:p-10 hover:-translate-y-1">
 
               <div className="flex flex-col md:flex-row gap-8 items-start">
 

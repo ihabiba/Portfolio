@@ -7,7 +7,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="section-divided py-20 bg-white dark:bg-canvas-dark"
+      className="py-20"
       aria-labelledby="about-heading"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,7 +18,7 @@ export default function About() {
           }`}
         >
           <h2 id="about-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-4">
-            <span className="heading-pulse">About <span className="text-primary dark:text-secondary">Me</span></span>
+            About <span className="text-primary dark:text-secondary">Me</span>
           </h2>
           <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
             Who I am and what I build — in a few lines.

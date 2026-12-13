@@ -31,7 +31,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="section-divided py-20 bg-canvas-alt dark:bg-canvas-darkMid"
+      className="py-20"
       aria-labelledby="contact-heading"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -42,7 +42,7 @@ export default function Contact() {
           }`}
         >
           <h2 id="contact-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-4">
-            <span className="heading-pulse">Get In <span className="text-primary dark:text-secondary">Touch</span></span>
+Get In <span className="text-primary dark:text-secondary">Touch</span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
             Feel free to reach out for collaborations or opportunities
@@ -58,14 +58,11 @@ export default function Contact() {
               <div className="space-y-4">
                 <a
                   href={`mailto:${contactData.email}`}
-                  className="flex items-center gap-4 p-4 bg-white dark:bg-canvas-darkAlt 
-                           rounded-xl shadow-sm border border-gray-200 dark:border-gray-700
-                           hover:border-primary/30 dark:hover:border-secondary/30
-                           transition-all duration-200 group"
+                  className="flex items-center gap-4 p-4 glass-card rounded-xl group"
                 >
-                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg 
+                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg
                                 group-hover:bg-primary transition-colors duration-300">
-                    <Mail className="text-primary dark:text-secondary 
+                    <Mail className="text-primary dark:text-secondary
                                    group-hover:text-white transition-colors duration-300" size={24} />
                   </div>
                   <div>
@@ -78,12 +75,9 @@ export default function Contact() {
 
                 <a
                   href={`tel:${contactData.phone}`}
-                  className="flex items-center gap-4 p-4 bg-white dark:bg-canvas-darkAlt 
-                           rounded-xl shadow-sm border border-gray-200 dark:border-gray-700
-                           hover:border-primary/30 dark:hover:border-secondary/30
-                           transition-all duration-200 group"
+                  className="flex items-center gap-4 p-4 glass-card rounded-xl group"
                 >
-                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg 
+                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg
                                 group-hover:bg-primary transition-colors duration-300">
                     <Phone className="text-primary dark:text-secondary 
                                     group-hover:text-white transition-colors duration-300" size={24} />
@@ -100,12 +94,9 @@ export default function Contact() {
                   href={contactData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 bg-white dark:bg-canvas-darkAlt 
-                           rounded-xl shadow-sm border border-gray-200 dark:border-gray-700
-                           hover:border-primary/30 dark:hover:border-secondary/30
-                           transition-all duration-200 group"
+                  className="flex items-center gap-4 p-4 glass-card rounded-xl group"
                 >
-                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg 
+                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg
                                 group-hover:bg-primary transition-colors duration-300">
                     <Linkedin className="text-primary dark:text-secondary 
                                        group-hover:text-white transition-colors duration-300" size={24} />
@@ -122,12 +113,9 @@ export default function Contact() {
                   href={contactData.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 bg-white dark:bg-canvas-darkAlt 
-                           rounded-xl shadow-sm border border-gray-200 dark:border-gray-700
-                           hover:border-primary/30 dark:hover:border-secondary/30
-                           transition-all duration-200 group"
+                  className="flex items-center gap-4 p-4 glass-card rounded-xl group"
                 >
-                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg 
+                  <div className="p-3 bg-gray-100 dark:bg-gray-800 rounded-lg
                                 group-hover:bg-primary transition-colors duration-300">
                     <Github className="text-primary dark:text-secondary 
                                      group-hover:text-white transition-colors duration-300" size={24} />

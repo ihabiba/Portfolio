@@ -61,7 +61,7 @@ export default function Stats() {
   return (
     <section
       aria-label="Key metrics"
-      className="section-divided py-14 bg-canvas-alt dark:bg-canvas-darkMid"
+      className="py-14"
     >
       <div ref={ref} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 place-items-stretch">

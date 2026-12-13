@@ -8,7 +8,7 @@ export default function Internships() {
   return (
     <section
       id="experience"
-      className="section-divided py-20 bg-white dark:bg-canvas-dark"
+      className="py-20"
       aria-labelledby="internships-heading"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,7 +19,7 @@ export default function Internships() {
           }`}
         >
           <h2 id="internships-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            <span className="heading-pulse">Professional <span className="text-primary dark:text-secondary">Experience</span></span>
+Professional <span className="text-primary dark:text-secondary">Experience</span>
           </h2>
           <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
             Where I've been shipping work — industrial AI on one side, enterprise AI on the other.
@@ -44,7 +44,7 @@ export default function Internships() {
                     </div>
 
                     {/* Card */}
-                    <div className="flex-1 bg-white dark:bg-canvas-darkAlt rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-primary/40 dark:hover:border-secondary/40 transition-all duration-300">
+                    <div className="flex-1 glass-card rounded-2xl p-6 hover:-translate-y-0.5">
                       {/* Header */}
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                         <div>
