@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
+import CursorGlow from './components/CursorGlow';
 import Hero from './components/Hero';
 import About from './components/About';
 import Stats from './components/Stats';
@@ -30,6 +31,7 @@ function App() {
       </a>
 
       <ScrollProgress />
+      <CursorGlow />
       <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
 
       <main id="main-content">

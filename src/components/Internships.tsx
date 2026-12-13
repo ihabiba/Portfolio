@@ -11,6 +11,7 @@ export default function Internships() {
       className="section-divided py-20 bg-white dark:bg-canvas-dark"
       aria-labelledby="internships-heading"
     >
+      <div className="micro-floats" aria-hidden="true" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={ref}
@@ -19,7 +20,7 @@ export default function Internships() {
           }`}
         >
           <h2 id="internships-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            Professional <span className="text-primary dark:text-secondary">Experience</span>
+            <span className="heading-pulse">Professional <span className="text-primary dark:text-secondary">Experience</span></span>
           </h2>
           <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
             Where I've been shipping work — industrial AI on one side, enterprise AI on the other.

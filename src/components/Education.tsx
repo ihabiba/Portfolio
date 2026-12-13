@@ -11,6 +11,7 @@ export default function Education() {
       className="section-divided py-20 bg-canvas-alt dark:bg-canvas-darkMid"
       aria-labelledby="education-heading"
     >
+      <div className="micro-floats" aria-hidden="true" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={ref}
@@ -19,7 +20,7 @@ export default function Education() {
           }`}
         >
           <h2 id="education-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            <span className="text-primary dark:text-secondary">Education</span>
+            <span className="heading-pulse"><span className="text-primary dark:text-secondary">Education</span></span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
             Academic foundation complementing applied engineering practice

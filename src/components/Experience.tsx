@@ -19,7 +19,7 @@ export default function Experience() {
           }`}
         >
           <h2 id="leadership-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            Leadership & <span className="text-primary dark:text-secondary">Extracurriculars</span>
+            <span className="heading-pulse">Leadership & <span className="text-primary dark:text-secondary">Extracurriculars</span></span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
             Community involvement and campus contributions

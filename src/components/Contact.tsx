@@ -42,7 +42,7 @@ export default function Contact() {
           }`}
         >
           <h2 id="contact-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-4">
-            Get In <span className="text-primary dark:text-secondary">Touch</span>
+            <span className="heading-pulse">Get In <span className="text-primary dark:text-secondary">Touch</span></span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-12">
             Feel free to reach out for collaborations or opportunities

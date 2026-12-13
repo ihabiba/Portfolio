@@ -66,7 +66,7 @@ export default function Skills() {
           }`}
         >
           <h2 id="skills-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            Technical <span className="text-primary dark:text-secondary">Skills</span>
+            <span className="heading-pulse">Technical <span className="text-primary dark:text-secondary">Skills</span></span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-10">
             Technologies and tools I work with

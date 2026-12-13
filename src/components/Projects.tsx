@@ -242,6 +242,7 @@ export default function Projects() {
       className="section-divided py-20 bg-canvas-alt dark:bg-canvas-darkMid"
       aria-labelledby="projects-heading"
     >
+      <div className="micro-floats" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={ref}
@@ -250,7 +251,7 @@ export default function Projects() {
           }`}
         >
           <h2 id="projects-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            Featured <span className="text-primary dark:text-secondary">Projects</span>
+            <span className="heading-pulse">Featured <span className="text-primary dark:text-secondary">Projects</span></span>
           </h2>
           <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 text-center mb-8 max-w-2xl mx-auto">
             A few of the systems I've built — in production for companies, and in the field for research.

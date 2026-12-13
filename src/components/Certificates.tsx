@@ -55,7 +55,7 @@ export default function Certificates() {
           }`}
         >
           <h2 id="certificates-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            <span className="text-primary dark:text-secondary">Certificates</span>
+            <span className="heading-pulse"><span className="text-primary dark:text-secondary">Certificates</span></span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-10">
             Professional certifications and achievements

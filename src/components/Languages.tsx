@@ -18,7 +18,7 @@ export default function Languages() {
           }`}
         >
           <h2 id="languages-heading" className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white text-center mb-4">
-            <span className="text-primary dark:text-secondary">Languages</span>
+            <span className="heading-pulse"><span className="text-primary dark:text-secondary">Languages</span></span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-gray-400 text-center mb-10">
             Languages I speak and my proficiency

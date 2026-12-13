@@ -7,6 +7,135 @@ html {
   scroll-behavior: smooth;
 }
 
+/* -----------------------------------------------------------------
+   CURSOR SPOTLIGHT — soft radial follows the mouse site-wide
+   ----------------------------------------------------------------- */
+
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    360px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    rgba(102, 2, 60, 0.06),
+    transparent 40%
+  );
+  mix-blend-mode: multiply;
+}
+
+.cursor-glow--active {
+  opacity: 1;
+}
+
+.dark .cursor-glow {
+  background: radial-gradient(
+    380px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    rgba(163, 103, 138, 0.1),
+    transparent 42%
+  );
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow { display: none !important; }
+}
+
+/* -----------------------------------------------------------------
+   HEADING ACCENT PULSE — tiny breathing dot next to each section H2
+   ----------------------------------------------------------------- */
+
+.heading-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.heading-pulse::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #66023C;
+  box-shadow: 0 0 0 4px rgba(102, 2, 60, 0.15);
+  animation: heading-pulse 2.6s ease-in-out infinite;
+  flex: none;
+}
+
+.dark .heading-pulse::before {
+  background: #A3678A;
+  box-shadow: 0 0 0 4px rgba(163, 103, 138, 0.2);
+}
+
+@keyframes heading-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(102, 2, 60, 0.15);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(102, 2, 60, 0.04);
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading-pulse::before { animation: none !important; }
+}
+
+/* -----------------------------------------------------------------
+   MICRO-FLOATS — tiny decorative motifs drifting upward in sections
+   ----------------------------------------------------------------- */
+
+.micro-floats {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.micro-floats::before,
+.micro-floats::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle, rgba(102, 2, 60, 0.2) 1px, transparent 2px),
+    radial-gradient(circle, rgba(163, 103, 138, 0.15) 1px, transparent 2px);
+  background-size: 180px 180px, 240px 240px;
+  background-position: 0 0, 100px 120px;
+  opacity: 0.45;
+  animation: micro-float 28s linear infinite;
+}
+
+.micro-floats::after {
+  background-size: 300px 300px, 400px 400px;
+  background-position: 60px 40px, 220px 180px;
+  animation-duration: 42s;
+  animation-direction: reverse;
+  opacity: 0.3;
+}
+
+.dark .micro-floats::before,
+.dark .micro-floats::after {
+  background-image:
+    radial-gradient(circle, rgba(232, 180, 204, 0.25) 1px, transparent 2px),
+    radial-gradient(circle, rgba(163, 103, 138, 0.22) 1px, transparent 2px);
+}
+
+@keyframes micro-float {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-180px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .micro-floats::before,
+  .micro-floats::after { animation: none !important; }
+}
+
 /* Navbar glass — frosted with gradient edge in dark mode */
 .navbar-glass {
   background: rgba(255, 255, 255, 0.78);
